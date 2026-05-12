@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="success-card">
+    <h1>Payment recorded successfully</h1>
+    <div class="card-links">
+        <a href="{% url 'payment' %}">
+            <h3> Record another payment</h3>
+        </a>
+        <a href="{% url 'dashboard' %}">
+            <h3>Return to dashboard</h3>
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="card">
+    <header class="hero">
+        <h1>Client Payment Form</h1>
+        <p>Kindly complete all required fields to proceed.</p>
+    </header>
+              {% csrf_token %}
+  
+    <form id="paymentForm" action="" method="POST" enctype="multipart/form-data">
+          <!-- This is for manual payment input -->
+        <!-- PERSONAL INFORMATION -->
+         {% csrf_token %}
+        <section class="section">
+          <span class="section-title">Payment Details</span>
+          
+          <div class="grid">
+            <div class="field">
+              <label for="year" class="required">Year</label>
+              <input id="year" name="year" type="number" required />
+            </div>
+            <div class="field">
+              <label for="month" class="required">Month</label>
+              <select name="month" id="month">
+                <option value="">-- Select --</option>
+                <option>January</option>
+                <option>February</option>
+                <option>March</option>
+                <option>April</option>
+                <option>May</option>
+                <option>June</option>
+                <option>July</option>
+                <option>August</option>
+                <option>September</option>
+                <option>October</option>
+                <option>November</option>
+                <option>December</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="property_number">Property number</label>
+              <input id="property_number" name="property_number" type="number"/>
+            </div>
+            <div class="field third">
+              <label for="amount_due">Amount Due</label>
+              <input id="amount_due" name="amount_due" type="number" />
+            </div>
+            <div class="field third">
+              <label for="amount_paid">Amount Paid</label>
+              <input id="amount_paid" name="amount_paid" type="number">
+            </div>
+            <div class="field third">
+              <label for="payment_date" class="required">Payment Date</label>
+              <input id="payment_date" name="payment_date" type="date" required />
+            </div>
+            <div class="field third">
+              <label for="receipt" class="required">Receipt Number</label>
+              <input id="receipt" name="receipt_number" type="number" required />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="reset" class="btn btn-ghost">Reset</button>
+            <button type="submit" id="manualBtn" class="btn-main">Submit</button>
+          </div>
+        </section>
+    </form> 
+</div>
+<script src="{% static 'js/app.js' %}"></script>
+{% endblock %}

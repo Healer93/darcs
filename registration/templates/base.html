@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+  <body>
+      <!-- Header Section -->
+      <header class="header">
+        <div class="wrapper">
+          <div class="brand" aria-hidden="true">
+            <img src="{% static 'image/mlrd.jpg' %}" alt="">
+            <div>
+              <div style="font-size:20px; font-weight:500;">Ministry of Local Government and Rural Development</div>
+                <div style="font-weight:700;">MMDA Revenue Collection System</div>
+                <div class="navbar" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation Bar Menu for Mobile View -->
+      
+
+
+        <!-- Sidebar Section -->
+    <div class="container">
+      <aside>
+        <div class="sidebar" id="sidebar">
+          <a href="{% url 'admin:index' %}">
+            <span class="material-symbols-sharp">admin_panel_settings</span>
+            <h3>Admin</h3>
+          </a>
+          <a href="{% url 'dashboard' %}">
+            <span class="material-symbols-sharp">dashboard</span>
+            <h3>Dashboard</h3>
+          </a>
+          <a href="{% url 'viewtenants' %}">
+            <span class="material-symbols-sharp">groups</span>
+            <h3>View Tenants</h3>
+          </a>
+          <a href="{% url 'viewpayments' %}">
+            <span class="material-symbols-sharp">payments</span>
+            <h3>View Payments</h3>
+          </a>
+          <a href="{% url 'home' %}">
+            <span class="material-symbols-sharp">person_add</span>
+            <h3>Register Tenant</h3>
+          </a>
+          <a href="{% url 'payment' %}">
+            <span class="material-symbols-sharp">receipt_long</span>
+            <h3>Record Payment</h3>
+          </a>
+          <a href="{% url 'login' %}">
+            <span class="material-symbols-sharp">logout</span>
+            <h3>Log out</h3>
+          </a>
+        </div>
+      </aside>
+        <main>{% block content %} {% endblock %}</main>
+    </div> 
+    <script src="{% static 'js/app.js' %}"></script>
+  </body>
+</html>

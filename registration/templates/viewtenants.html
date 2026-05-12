@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="card">
+    <div class="header-block">
+        <h1>Tenant List</h1>
+    </div>
+    <div class="search">
+        <form method="get" style="margin-bottom: 20px;">
+            <input type="number" name="id_number" placeholder="ID Number" value="{{ request.GET.id_number}}">
+            <input type="text" name="property_number" placeholder="Property Number" value="{{ request.GET.property_number}}">
+            <!-- <input type="text" name="tenant_name" placeholder="Tenant Name" value="{{ request.GET.tenant_name}}"> -->
+            <button type="submit">Search</button>
+            <a href="{% url 'viewtenants' %}">Reset</a>
+        </form>
+    </div>
+    <div class="payment-header">
+        <h2>Tenant List</h2>
+        <div class="payment-count">
+            Total Number of Tenants: <strong>{{total_tenants}}</strong>
+        </div>
+            
+
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Photo</th>
+                <th>ID Number</th>
+                <th>Tenant Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Nationality</th>
+                <th>Phone</th>
+                <th>Property Type</th>
+                <th>Location</th>
+                <th>Property No</th>
+                <th>Monthly Amount</th>
+                <th>Date of Commencement</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tenant in tenants %}
+            <tr>
+                <td>{{ tenant.photo }}</td>
+                <td>{{ tenant.id_number }}</td>
+                <td>{{ tenant.firstname }} {{ tenant.lastname }} {{ tenant.othernames }}</td>
+                <td>{{tenant.age}}</td>
+                <td>{{ tenant.gender }}</td>
+                <td>{{ tenant.nationality }}</td>
+                <td>{{ tenant.phone }}</td>
+                <td>{{ tenant.property_type }}</td>
+                <td>{{ tenant.property_location}}</td>
+                <td>{{ tenant.property_number }}</td>
+                <td>{{ tenant.monthly_amount }}</td>
+                <td>{{ tenant.date_of_commencement }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="15">
+                    No tenants found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

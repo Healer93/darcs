@@ -1,0 +1,141 @@
+{% extends "admin/change_list.html" %}
+
+{% load static %}
+
+{% block object-tools %}
+  <div class="csv-file">
+            <button type="button" class="csv-btn" onclick="openupload_csv()">Upload CSV</button>
+          </div>
+          <div class="upload_csv" id="upload_csv">
+            <div class="card-2">
+              <h1>Upload Payment CSV</h1>
+              <form method="post" action="{% url 'admin:registration_upload_csv' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="file" name="csv_file" accept=".csv" required>
+                <button type="submit" class="btn-upload">Upload</button>
+              </form>
+
+              <button type="button" class="closeupload_csv" onclick="closeupload_csv()">Close</button>
+            </div>
+          </div>
+    <script src="{% static 'js/app.js' %}"></script> 
+  {{ block.super }}
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <style>
+    .csv-file .csv-btn{
+      background: rgb(88, 85, 85);
+      color: white;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .csv-file .csv-btn:hover{
+      background: black;
+    }
+
+    .upload_csv{
+      width: 400px;
+      background: #514e4e;
+      border-radius: 15px;
+      box-shadow: 3rem 3rem 4rem;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.1);
+      text-align: center;
+      padding: 0 30px 30px;
+      color: white;
+      visibility: hidden;
+      transition: transform 0.5s, top 0.4s;
+    }
+
+    .open-upload_csv{
+      visibility: visible;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    } 
+
+    .card-2 h1{
+      font-weight: 700;
+    }
+
+    .card-2 input{
+      color: black;
+      background: white;
+      padding: 10px 5px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: large;
+      border-radius: 10px;
+    }
+
+    .upload_csv button{
+      width: 50%;
+      margin-top: 50px;
+      padding: 10px 0;
+      outline: none;
+      font-size: 18px;
+      border-radius: 15px;
+    }
+
+    .btn-upload{
+      width: 40px;
+      background: rgb(37, 37, 245);
+      color: white;
+      box-shadow: 5px 5px 5px black;
+    }
+
+    .closeupload_csv{
+      box-shadow: 5px 5px 5px black;
+    }
+
+    .closeupload_csv:hover{
+      background: rgb(26, 14, 8);
+      color: white;
+    }
+
+    .btn-upload:hover{
+      background: rgb(29, 29, 145);
+    }
+
+    .upload_csv {
+      width: 400px;
+      background: #514e4e;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.1);
+      text-align: center;
+      padding: 30px;
+      color: white;
+      visibility: hidden;
+      transition: transform 0.3s ease;
+      z-index: 9999;
+    }
+
+    .open-upload_csv {
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    </style>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const uploadCsv = document.getElementById("upload_csv");
+
+        window.openupload_csv = function () {
+            uploadCsv.classList.add("open-upload_csv");
+        };
+
+        window.closeupload_csv = function () {
+            uploadCsv.classList.remove("open-upload_csv");
+        };
+
+    });
+    </script>
+{% endblock %}

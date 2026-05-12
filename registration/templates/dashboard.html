@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class="card">
+    <form method="get">
+        <select name="year" onchange="this.form.submit()">
+            {% for year in available_years %}
+                <option value="{{ year }}"
+                    {% if year == selected_year %}selected{% endif %}>
+                    {{ year }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+    <div class="small-cards">
+        <div class="card-1">
+            <h4>Expected Revenue</h4>
+            <h2>₵ {{ total_expected }}</h2>
+        </div>
+        <div class="card-2">
+            <h4>Revenue Collected</h4>
+            <h2>₵ {{ total_collected }}</h2>
+        </div>
+        <div class="card-3">
+            <h4>Difference</h4>
+            <h2>₵ {{ difference }}</h2>
+        </div>
+        <div class="card-4">
+            <h4>Total Number of Tenants</h4>
+            <h2>{{ total_tenants }}</h2>
+        </div>
+    </div>
+    <div class="big-cards">
+        <div class="card-5">
+            <h4>Revenue Performance by Month</h4>
+            <div class="chart-container">
+                <canvas id="monthChart"></canvas>
+            </div>
+        </div>
+        <div class="card-6">
+            <h4>Total Number of Tenants by Property Type</h4>
+            <div class="chart-container">
+                <canvas id="propertyTypeChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+<script id="monthly-data" type="application/json">{{ monthly_data|safe }}</script>
+<script id="propertyTypeData" type="application/json">{{ property_type_data|safe }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+<script>const selectedYear = {{ selected_year }};</script>
+
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

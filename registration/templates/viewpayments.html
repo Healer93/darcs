@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="card">
+    <div class="header-block">
+        <h1>Payment List</h1>
+    </div>
+    <div class="search">
+        <form method="get" style="margin-bottom: 20px;">
+        <input type="number" name="year" placeholder="Year" value="{{ request.GET.year }}">
+
+        <input type="text" name="month" placeholder="Month" value="{{ request.GET.month }}">
+
+        <input type="text" name="property_number" placeholder="Property No"
+            value="{{ request.GET.property_number }}">
+        <button type="submit">Search</button>
+        <a href="{% url 'viewpayments' %}">Reset</a>
+        </form>
+    </div>
+    <div class="payment-header">
+        <h2>Payment List</h2>
+        <div class="payment-count">
+            Total Payments: <strong>{{ total_payments }}</strong>
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Year</th>
+                    <th>Month</th>
+                    <th>Property No.</th>
+                    <th>Amount Due</th>
+                    <th>Amount Paid</th>
+                    <th>Receipt No.</th>
+                    <th>Payment Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payments %}
+                <tr>
+                    <td>{{ payment.year }}</td>
+                    <td>{{ payment.month }}</td>
+                    <td>{{ payment.property_number }}</td>
+                    <td>{{ payment.amount_paid }}</td>
+                    <td>{{ payment.amount_due }}</td>
+                    <td>{{ payment.receipt_number }}</td>
+                    <td>{{ payment.payment_date }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">
+                        No payments found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

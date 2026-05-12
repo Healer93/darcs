@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+env/
+
+# Django database (SQLite)
+db.sqlite3
+
+# Environment variables
+.env
+
+# Static files (generated)
+staticfiles/
+
+# Media uploads
+media/
+
+# IDE settings
+.vscode/
+.idea/
+commands.txt
+docker-compose.yml
+Dockerfile
+requirements.txt

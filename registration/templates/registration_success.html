@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="success-card">
+    <h1>Tenant registered successfully</h1>
+    <div class="card-links">
+        <a href="{% url 'home' %}">
+            <h3> Register another tenant</h3>
+        </a>
+        <a href="{% url 'dashboard' %}">
+            <h3>Return to dashboard</h3>
+        </a>
+    </div>
+</div>
+{% endblock %}

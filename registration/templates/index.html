@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="card">
+      <header class="hero">
+        <h1>Client Registration</h1>
+        <p>Complete all required fields to proceed with your registration.</p>
+      </header>
+
+      <form action="" method="POST" enctype="multipart/form-data">
+        <!-- PERSONAL INFORMATION -->
+         {% csrf_token %}
+        <section class="section">
+          <span class="section-title">Client Personal Information</span>
+          <div class="grid">
+            <div class="field">
+              <label for="firstname" class="required">First name</label>
+              <input id="first_name" name="firstname" type="text" autocomplete="given-name" required />
+            </div>
+            <div class="field">
+              <label for="lastname" class="required">Last name</label>
+              <input id="last_name" name="lastname" type="text" autocomplete="family-name" required />
+            </div>
+            <div class="field">
+              <label for="othername">Other names</label>
+              <input id="other_name" name="othernames" type="text" autocomplete="given-name"/>
+            </div>
+            <div class="field third">
+              <label for="age">Age</label>
+              <input id="Age" name="age" type="number" />
+            </div>
+            <div class="field third">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">— Select —</option>
+                <option>Female</option>
+                <option>Male</option>
+              </select>
+            </div>
+            <div class="field third">
+              <label for="nationality" class="required">Nationality</label>
+              <input id="nationality" name="nationality" type="text" required />
+            </div>
+            <div class="field third">
+              <label for="occupation" class="required">Occupation</label>
+              <input id="occupation" name="occupation" type="text" required />
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT DETAILS -->
+        <section class="section">
+          <span class="section-title">Contact Details</span>
+          <div class="grid">
+            <div class="field">
+              <label for="phone" class="required">Phone number</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="e.g., +233 24 123 4567" pattern="^[0-9+()\s-]{7,}$" required />
+              <div class="help">Include country code if international.</div>
+            </div>
+            <div class="field">
+              <label for="email" class="required">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field full">
+              <label for="residentialaddress">Residential address</label>
+              <input id="address" name="residentialaddress" type="text" autocomplete="street-address" />
+            </div>
+          </div>
+        </section>
+
+        <!-- IDENTIFICATION -->
+        <section class="section">
+          <span class="section-title">Identification</span>
+          <div class="grid">
+            <div class="field">
+              <label for="id_type" class="required">ID type</label>
+              <select id="id_type" name="id_type" required>
+                <option value="">— Select —</option>
+                <option>National ID</option>
+                <option>Passport</option>
+                <option>Driver's License</option>
+                <option>Voters ID</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="id_number" class="required">ID number</label>
+              <input id="id_number" name="id_number" type="text" required />
+            </div>
+            <div class="field third">
+              <label for="id_expiry_date">ID expiry date</label>
+              <input id="id_expiry" name="id_expiry_date" type="date" />
+            </div>
+            <div class="field full">
+              <label for="photo">Upload Photo (optional)</label> 
+              <input id="id_upload" name="photo" type="file" accept="image/*,application/pdf" />
+              <div class="help">Accepted: JPG, PNG, PDF</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Property Information -->
+        <section class="section">
+          <span class="section-title">Property Information</span>
+          <div class="grid">
+            <div class="field">
+                <label for="property_type">Property type</label>
+              <select id="room_type" name="property_type" required> 
+                <option value="">— Select —</option>
+                <option>Market Store</option> 
+                <option>Market Shed/Stall</option>
+                <option>Warehouse</option>
+                <option>Bungalow</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="property_location" class="required">Property Location</label>
+              <input id="location" name="property_location" type="text" required />
+            </div>
+            <div class="field">
+              <label for="property_number" class="required">Property number</label>
+              <input id="property_number" name="property_number" required/>
+            </div>
+            <div class="field">
+              <label for=amount>Monthly Rent Amount</label>
+              <input id="amount" name="monthly_amount" type="number"/>
+            </div>
+            <div class="field">
+              <label for="date_of_commencement" class="required">Date of Commencement</label>
+              <input id="commencement_date" name="date_of_commencement" type="date" required />
+            </div>
+          </div>
+        </section>
+
+        <!-- OTHER DETAILS -->
+        <section class="section">
+          <span class="section-title">Other Information</span> <br>
+            
+            <div class="field">
+              <label for="emergency_contact_name">Emergency contact name</label>
+              <input id="emergency_name" name="emergency_contact_name" type="text" />
+            </div>
+            <div class="field">
+              <label for="emergency_contact_phone">Emergency contact phone</label>
+              <input id="emergency_phone" name="emergency_contact_phone" type="tel" inputmode="tel" pattern="^[0-9+()\s-]{7,}$" />
+            </div>
+          </div>
+        </section>
+
+        <!-- CONSENT & SUBMIT -->
+        <section class="section">
+          <span class="section-title">Consent & Policies</span>
+          <div class="consent">
+            <div class="row">
+              <input id="agree_terms" name="agree_terms" type="checkbox" required />
+              <label for="agree_terms" class="required">I agree to the Assembly's Terms & Conditions and Property Rules.</label>
+            </div>
+            <div class="row">
+              <input id="agree_privacy" name="agree_privacy" type="checkbox" required />
+              <label for="agree_privacy" class="required">I consent to the processing of my personal data for revenue collection and regulatory purposes.</label>
+            </div>
+            <div class="row">
+              <input id="marketing_optin" name="marketing_optin" type="checkbox" />
+              <label for="marketing_optin">Send me occasional offers and updates (optional).</label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="reset" class="btn btn-ghost">Reset</button>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </div>
+        </section>
+      </form>
+
+      <div class="footer-note">Secure form • Your information is protected and used only for revenue collection purposes</div>
+    </div>
+  </div>
+{% endblock %}
